@@ -6,6 +6,8 @@ This is not a fork of [FastMCP](https://github.com/PrefectHQ/fastmcp). It depend
 
 Brawler agents attach one MCP server as a resource, then fetch tools by task: context tools build the prompt, completion tools are offered to the model, post and eval tools run after a result. Native Brawler skills stay on the agent; MCP does not offer a skill task.
 
+See [ROADMAP.md](ROADMAP.md).
+
 ---
 
 ## What this adds on top of FastMCP
@@ -29,7 +31,7 @@ uv add brawler-mcp-server-python
 pip install brawler-mcp-server-python
 ```
 
-Requires Python 3.10+ and FastMCP 4.1.3+.
+Requires Python 3.10+ and FastMCP 4.1.1+ (`>=4.1.1,<5`).
 
 ---
 
@@ -82,11 +84,14 @@ if __name__ == '__main__':
 
 `mcp.run()` speaks stdio by default. Use FastMCP HTTP transports when you need a remote endpoint.
 
-Example server shipped in ``examples/``:
+Example servers ship in the wheel as the `brawler_mcp_server_examples` package, with two console scripts:
 
 ```bash
-uv run brawler-mcp-example
+uv run brawler-mcp-example      # minimal mixed-task example server (brawler_mcp_server_examples/example.py)
+uv run brawler-mcp-task-server  # full task-detection & eval test server (brawler_mcp_server_examples/task_server.py)
 ```
+
+Brawler's MCP integration tests start `brawler-mcp-task-server` by its script name.
 
 ---
 
@@ -136,6 +141,22 @@ In-process (no MCP round-trip):
 context_tools = await mcp.tools_by_task('context')
 ```
 
+### Public API exports
+
+The package root (`brawler_mcp_server`) exports:
+
+- `BrawlerMCP` — `FastMCP` subclass with `@context_tool`, `@tool`, `@eval_tool`, `@post_tool`, `@none_tool`, and `tools_by_task`
+- `AgentTask` — string enum of supported agent tasks (`context`, `completion`, `evaluation`, `post_tool`, `none`)
+- `META_NAMESPACE` — metadata namespace key (`'mcp_server'`)
+- `task_from_meta(tool)` — resolve the `AgentTask` for a tool from `_meta.mcp_server.task` or FastMCP tags
+- `tools_for_task(tools, task)` — filter a sequence of tools to those matching `task`
+
+Test helpers live in `brawler_mcp_server.testkit`:
+
+- `example_server()` — builds a mixed-task `BrawlerMCP` server for listing and call tests
+- `call_text(result)` — extracts concatenated text from a FastMCP call result
+- `json_payload(result)` — parses an evaluation tool result into `{"is_valid", "score", "feedback"}`
+
 ---
 
 ## Return types
@@ -143,7 +164,7 @@ context_tools = await mcp.tools_by_task('context')
 | Decorator | Python return | On the wire |
 | --- | --- | --- |
 | `@context_tool` | `str` | Single text content |
-| `@eval_tool` | `tuple[bool, float, str \| None]` | JSON `{"is_valid": bool, "score": float, "feedback": str \| null}` |
+| `@eval_tool` | `tuple[bool, float, str \| None]` (also `tuple[bool, float, str]` or `tuple[bool, float, None]`; runtime also accepts a `dict` with `is_valid`, `score` (`int \| float`), and `feedback`) | JSON `{"is_valid": bool, "score": float, "feedback": str \| null}` |
 | `@post_tool` | `None` | Empty / ignored text |
 | `@tool` / `@none_tool` | FastMCP default | FastMCP default |
 
@@ -176,14 +197,20 @@ At run time the agent lists tools, keeps completion tools for the model, and cal
 ## Development
 
 ```bash
-uv sync --all-extras --group lint --group dev
-uv run pytest tests/
-make test
-make typecheck
+make install     # uv sync --frozen and install pre-commit hooks
+make sync        # update local packages and uv.lock
+make pre-commit  # run pre-commit hooks on all files
+make format      # ruff format and autofix
+make lint        # ruff format --check and ruff check
+make typecheck   # pyright
+make test        # pytest with coverage
+make testcov     # test plus HTML and XML coverage reports
+make all         # format, lint, typecheck, testcov
+make clean       # remove build, cache, and coverage artifacts
 ```
 
-If this repo is checked out as a submodule of brawler, `uv run` still uses this
-package's own environment. Do not run these tests with brawler's FastMCP 3 venv.
+If this repo is checked out as a submodule of brawler, run `uv run` and `make`
+from this directory so commands use this package's own virtualenv.
 
 CI (`.github/workflows/testing.yaml`) runs lint, pyright, and pytest on pull requests to `main`. The release workflow (`.github/workflows/release.yaml`) runs the same tests, builds the package, creates a GitHub release from `changelogs/v<tag>.md`, and publishes to PyPI when a version tag is pushed.
 

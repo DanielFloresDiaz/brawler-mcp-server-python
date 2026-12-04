@@ -7,7 +7,7 @@ description: >-
   typecheck, tests and build before the PyPI tag. Use when cutting a release,
   bumping the version, writing release notes, checking release readiness, or
   asking what is unreleased.
-license: MIT
+license: Apache-2.0
 ---
 
 # brawler-mcp-server-python release workflow
@@ -18,7 +18,7 @@ Run commands from this repo root. It uses its **own** venv. Never run it with br
 
 ## 1. Delta
 
-Default range: `main..<release branch>` (this repo works mainly on `main`, so if there is no `develop`, use `<last tag>..main`). If the user says to **omit uncommitted changes**, use only committed history. Read the commits and diffs in `brawler_mcp_server/` (`server.py`, `tasks/`, `utils.py`, `testkit.py`), `examples/`, and `pyproject.toml`, and group them by user-facing area: decorators, metadata contract, helpers (`tools_for_task`, `tools_by_task`), testkit, examples, packaging.
+Default range: `main..<release branch>` (this repo works mainly on `main`, so if there is no `develop`, use `<last tag>..main`). If the user says to **omit uncommitted changes**, use only committed history. Read the commits and diffs in `brawler_mcp_server/` (`server.py`, `tasks/`, `utils.py`, `testkit.py`), `brawler_mcp_server_examples/`, and `pyproject.toml`, and group them by user-facing area: decorators, metadata contract, helpers (`tools_for_task`, `tools_by_task`), testkit, examples, packaging.
 
 ## 2. Version and changelog
 
@@ -41,8 +41,8 @@ These rules apply to every version this skill produces. The repo-specific bump g
 
 - [ ] **Wire contract:** if `_meta.mcp_server` keys or task names changed, the brawler side that reads them (`brawler/mcp/client/base.py`, `brawler/mcp/task/base.py`, `brawler/mcp/server/utils.py`) understands the new shape, or the release is marked breaking and the brawler follow-up is listed.
 - [ ] **FastMCP range** (`fastmcp>=4.1.1,<5`) is compatible with brawler's own `fastmcp` pin.
-- [ ] **README:** What this adds, Install, Quick start, Wire contract (`_meta.mcp_server`, context-only listing), Return types, the Agent tasks table, Using with Brawler, Development and Releasing.
-- [ ] **Examples:** `examples/example.py` and `examples/task_server.py` (the `brawler-mcp-example` and `brawler-mcp-task-server` scripts) still run with the new API.
+- [ ] **README:** What this adds, Install, Quick start (with the example scripts), Wire contract (`_meta.mcp_server`, context-only listing), Return types, the Agent tasks table, Using with Brawler, Development and Releasing.
+- [ ] **Examples:** `brawler_mcp_server_examples/example.py` and `brawler_mcp_server_examples/task_server.py` (the `brawler-mcp-example` and `brawler-mcp-task-server` scripts) still run with the new API.
 - [ ] `uv lock --check` passes.
 
 Gate:

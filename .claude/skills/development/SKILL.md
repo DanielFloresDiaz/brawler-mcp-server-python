@@ -7,7 +7,7 @@ description: >-
   when changing decorators, tool metadata, helpers, the testkit, or examples.
   Also covers validating every change (lint, typecheck, tests) and the user's
   project rules for this repo.
-license: MIT
+license: Apache-2.0
 ---
 
 # brawler-mcp-server-python development guide
@@ -16,11 +16,11 @@ license: MIT
 
 | Path | Role |
 |---|---|
-| `brawler_mcp_server/server.py` | `BrawlerMCP` (a FastMCP subclass) and the task decorators |
+| `brawler_mcp_server/server.py` | `BrawlerMCP` (a FastMCP subclass), task decorators, and `BrawlerMCP.tools_by_task` |
 | `brawler_mcp_server/tasks/` | Task definitions and `_meta.mcp_server` stamping |
-| `brawler_mcp_server/utils.py` | `tools_for_task`, `tools_by_task` |
+| `brawler_mcp_server/utils.py` | `tools_for_task`, `task_from_meta`, `AgentTask`, `META_NAMESPACE` |
 | `brawler_mcp_server/testkit.py` | Helpers for testing servers built with this package |
-| `examples/` | `example.py`, `task_server.py` (installed as `brawler-mcp-example` / `brawler-mcp-task-server`) |
+| `brawler_mcp_server_examples/` | `example.py`, `task_server.py`. Shipped in the wheel and installed as the `brawler-mcp-example` / `brawler-mcp-task-server` scripts. Brawler's MCP tests run `brawler-mcp-task-server` by name, so keep the script names stable |
 | `tests/` | pytest |
 
 ## Environment
@@ -53,7 +53,7 @@ When decorators, return types, or tasks change, update the README tables and the
 
 Rules the user has set for this repository. They override the defaults above. Add an entry whenever the user states one (see "Keeping this skill current"), using the format `- YYYY-MM-DD: <rule>. <reason, if given>`.
 
-_None recorded yet._
+- 2026-11-19: Change files only with the Edit and Write tools, never through Bash (`sed`, `awk`, `python -c`, `tee`, heredocs). Reason: Bash edits skip the diff review and bypass permission checks.
 
 ## Keeping this skill current
 

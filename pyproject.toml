@@ -35,11 +35,11 @@ Source = "https://github.com/DanielFloresDiaz/brawler-mcp-server-python"
 Documentation = "https://github.com/DanielFloresDiaz/brawler-mcp-server-python#readme"
 
 [project.scripts]
-brawler-mcp-example = "examples.example:main"
-brawler-mcp-task-server = "examples.task_server:main"
+brawler-mcp-example = "brawler_mcp_server_examples.example:main"
+brawler-mcp-task-server = "brawler_mcp_server_examples.task_server:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["brawler_mcp_server", "examples"]
+packages = ["brawler_mcp_server", "brawler_mcp_server_examples"]
 
 [dependency-groups]
 lint = [
@@ -111,7 +111,7 @@ filterwarnings = [
 [tool.coverage.run]
 omit = [
     "*/__init__.py",
-    "examples/*",
+    "brawler_mcp_server_examples/*",
     "brawler_mcp_server/testkit.py",
 ]
 source = [
