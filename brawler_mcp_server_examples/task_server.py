@@ -121,7 +121,7 @@ def train() -> str:
 
 
 def unknown_task(q: str) -> str:
-    """``mcp_server.task`` that is not a Task value defaults to completion."""
+    """``mcp_server.task`` that is not a Task value defaults to ``AgentTask.NONE``."""
     return f'unknown:{q}'
 
 
