@@ -13,9 +13,9 @@ def policies() -> str:
     return 'Always cite sources.'
 
 
-@mcp.context_tool(as_user_message=True)
+@mcp.context_tool(context_mode='local')
 def open_ticket() -> str:
-    """Ticket reminder injected as a user message."""
+    """Ticket reminder injected per session as a user message."""
     return 'Ticket #123 is still open.'
 
 

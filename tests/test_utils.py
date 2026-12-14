@@ -34,10 +34,10 @@ def test_return_annotation_falls_back_when_hints_fail() -> None:
 
 def test_stamp_task_kwargs_sets_task_and_tag() -> None:
     """Stamping adds the task tag and ``mcp_server`` payload."""
-    stamped = stamp_task_kwargs({'tags': {'extra'}}, AgentTask.CONTEXT, extra={'as_user_message': True})
+    stamped = stamp_task_kwargs({'tags': {'extra'}}, AgentTask.CONTEXT, extra={'context_mode': 'local'})
     assert 'context' in stamped['tags']
     assert 'extra' in stamped['tags']
-    assert stamped['meta']['mcp_server'] == {'task': 'context', 'as_user_message': True}
+    assert stamped['meta']['mcp_server'] == {'task': 'context', 'context_mode': 'local'}
 
 
 def test_task_from_meta_reads_payload_then_tags() -> None:

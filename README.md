@@ -49,9 +49,10 @@ def policies() -> str:
     return 'Always cite sources.'
 
 
-@mcp.context_tool(as_user_message=True)
-def ticket() -> str:
-    return 'Ticket #123 is still open.'
+@mcp.context_tool(context_mode='local')
+def ticket(ticket_id: str) -> str:
+    """Called once per session with that session's input; injected as a user message."""
+    return f'Ticket #{ticket_id} is still open.'
 
 
 @mcp.tool
@@ -106,7 +107,7 @@ MCP `tools/list` has no task filter. Identity lives on each tool so any language
   "_meta": {
     "mcp_server": {
       "task": "context",
-      "as_user_message": false
+      "context_mode": "global"
     },
     "fastmcp": {
       "tags": ["context"]
@@ -120,7 +121,7 @@ MCP `tools/list` has no task filter. Identity lives on each tool so any language
 | Field | Type | When |
 | --- | --- | --- |
 | `task` | `context` \| `completion` \| `evaluation` \| `post_tool` \| `none` | Always |
-| `as_user_message` | `bool` | Context only. `true` injects the string as a user message instead of the system prompt. |
+| `context_mode` | `global` \| `local` | Context only. `global` (default): called once per request, shared by every session, appended to the system prompt. `local`: called once per session with that session's input, injected as a user message before that session's user message. |
 
 FastMCP also copies the task into `_meta.fastmcp.tags`. Clients may use either field. If both are missing, treat the tool as `completion`. If `task` is set to an unsupported value, treat the tool as `none`.
 

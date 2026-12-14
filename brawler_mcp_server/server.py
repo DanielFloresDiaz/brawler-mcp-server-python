@@ -10,6 +10,7 @@ from fastmcp.tools.function_tool import FunctionTool
 
 from brawler_mcp_server.tasks import (
     CompletionTask,
+    ContextMode,
     ContextTask,
     EvaluationTask,
     NoneTask,
@@ -46,11 +47,11 @@ class BrawlerMCP(FastMCP):
         return self._task_tool(name_or_fn, CompletionTask(), **kwargs)
 
     @overload
-    def context_tool(self, name_or_fn: F, /, *, as_user_message: bool = ...) -> F: ...
+    def context_tool(self, name_or_fn: F, /, *, context_mode: ContextMode = ...) -> F: ...
 
     @overload
     def context_tool(
-        self, name_or_fn: str | None = None, /, *, as_user_message: bool = ..., **kwargs: Any
+        self, name_or_fn: str | None = None, /, *, context_mode: ContextMode = ..., **kwargs: Any
     ) -> Callable[[F], F]: ...
 
     def context_tool(
@@ -58,11 +59,16 @@ class BrawlerMCP(FastMCP):
         name_or_fn: str | Callable[..., Any] | None = None,
         /,
         *,
-        as_user_message: bool = False,
+        context_mode: ContextMode = 'global',
         **kwargs: Any,
     ) -> Any:
-        """Register a context tool that must return ``str``."""
-        return self._task_tool(name_or_fn, ContextTask(as_user_message=as_user_message), **kwargs)
+        """Register a context tool that must return ``str``.
+
+        ``context_mode='global'`` (default): the agent calls it once per request and appends the
+        result to its system prompt. ``'local'``: the agent calls it once per session with that
+        session's input and injects the result as a user message before the session's user message.
+        """
+        return self._task_tool(name_or_fn, ContextTask(context_mode=context_mode), **kwargs)
 
     @overload
     def eval_tool(self, name_or_fn: F, /) -> F: ...

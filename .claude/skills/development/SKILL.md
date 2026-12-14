@@ -33,7 +33,7 @@ This package has its own venv, even when it is checked out as a brawler submodul
 
 ## Wire contract
 
-Each tool carries `_meta.mcp_server.task` (`context`, `completion`, `evaluation`, `post_tool`, `none`), and context tools can also carry `as_user_message`. Brawler reads these in `brawler/mcp/client/base.py` and `brawler/mcp/task/base.py` to decide when to call a tool. A change to the keys or values is breaking: update both repos, document it in the README "Wire contract" section, and release this package before brawler depends on it.
+Each tool carries `_meta.mcp_server.task` (`context`, `completion`, `evaluation`, `post_tool`, `none`), and context tools also carry `context_mode` (`global` | `local`). Brawler reads these in `brawler/mcp/client/base.py` and `brawler/mcp/task/base.py` to decide when to call a tool. A change to the keys or values is breaking: update both repos, document it in the README "Wire contract" section, and release this package before brawler depends on it.
 
 ## Checks
 

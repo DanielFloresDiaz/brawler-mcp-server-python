@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+**Breaking:**
+
+* Replaced `context_tool(as_user_message=...)` with `context_tool(context_mode='global' | 'local')` (default `'global'`). Context tools now stamp `_meta.mcp_server.context_mode` instead of `as_user_message`. A `'local'` tool is called by Brawler once per session with that session's input, and its result becomes a user message of that session only. Requires a Brawler release that reads `context_mode`.
+
 ## [0.1.0] - 2026-10-29
 
 Initial release of the Brawler MCP server wrapper for FastMCP 4.
