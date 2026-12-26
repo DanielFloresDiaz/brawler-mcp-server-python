@@ -19,7 +19,7 @@ See [ROADMAP.md](ROADMAP.md).
 | Tags are optional | Every task decorator sets a task tag and `_meta.mcp_server` |
 | `tools/list` returns a flat list | Clients filter by `_meta.mcp_server.task` (or call `tools_by_task`) |
 
-Untagged tools from a plain FastMCP server are treated as **completion** by Brawler. Tools from this package always carry an explicit task. FastMCP tags that are not agent tasks (for example `skill`, `router`, `training`) are ignored when resolving the task; an unknown ``mcp_server.task`` value is treated as **none**.
+Untagged tools from a plain FastMCP server are treated as **completion** by Brawler. Tools from this package always carry an explicit task. FastMCP tags that are not agent tasks (for example `skill`, `router`) are ignored when resolving the task; an unknown ``mcp_server.task`` value is treated as **none**.
 
 ---
 
@@ -176,7 +176,7 @@ Decorators check the annotation at registration time.
 
 ## Agent tasks (this package)
 
-Router, training, and skill are not included. Router and training are not function-tool tasks on a Brawler agent. Skills are native Brawler tools, not MCP tasks.
+Router and skill are not included. Router is not a function-tool task on a Brawler agent, and skills are native Brawler tools rather than MCP tasks.
 
 | Task | Decorator | Agent use |
 | --- | --- | --- |
