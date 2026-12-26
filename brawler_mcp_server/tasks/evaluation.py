@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import inspect
+import types
 from collections.abc import Callable
-from typing import Any, TypedDict, get_args, get_origin
+from typing import Any, TypedDict, Union, get_args, get_origin
 
 from brawler_mcp_server.utils import AgentTask, TaskHandler, return_annotation, wrap_checked
 
@@ -60,6 +61,8 @@ def is_eval_tuple(annotation: Any) -> bool:
         return False
     if feedback_t in (str, type(None)):
         return True
+    if get_origin(feedback_t) not in (Union, types.UnionType):
+        return False
     union_args = get_args(feedback_t)
     return set(union_args) == {str, type(None)}
 
