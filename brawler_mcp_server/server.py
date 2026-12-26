@@ -30,6 +30,20 @@ class BrawlerMCP(FastMCP):
     not a Brawler agent task.
     """
 
+    @overload
+    def tool(self, name_or_fn: F) -> F: ...
+
+    @overload
+    def tool(
+        self,
+        name_or_fn: str | None = None,
+        *,
+        name: str | None = None,
+        tags: set[str] | None = None,
+        meta: dict[str, Any] | None = None,
+        **kwargs: Any,
+    ) -> Callable[[F], F]: ...
+
     def tool(
         self,
         name_or_fn: str | Callable[..., Any] | None = None,
