@@ -149,7 +149,8 @@ The package root (`brawler_mcp_server`) exports:
 - `BrawlerMCP` — `FastMCP` subclass with `@context_tool`, `@tool`, `@eval_tool`, `@post_tool`, `@none_tool`, and `tools_by_task`
 - `AgentTask` — string enum of supported agent tasks (`context`, `completion`, `evaluation`, `post_tool`, `none`)
 - `META_NAMESPACE` — metadata namespace key (`'mcp_server'`)
-- `task_from_meta(tool)` — resolve the `AgentTask` for a tool from `_meta.mcp_server.task` or FastMCP tags
+- `task_from_meta(meta, tags=None)` — resolve the `AgentTask` from a `_meta` dict and optional FastMCP tags
+- `tool_task(tool)` — resolve the `AgentTask` for a FastMCP or MCP SDK tool object
 - `tools_for_task(tools, task)` — filter a sequence of tools to those matching `task`
 
 Test helpers live in `brawler_mcp_server.testkit`:
