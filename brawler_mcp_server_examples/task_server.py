@@ -7,9 +7,9 @@ the client can exercise task detection from ``_meta`` and FastMCP tags.
 from __future__ import annotations
 
 import json
-from typing import TypedDict
 
 from fastmcp import FastMCP
+from typing_extensions import TypedDict
 
 from brawler_mcp_server.server import BrawlerMCP
 
@@ -29,9 +29,9 @@ def policies() -> str:
     return 'Always cite sources.'
 
 
-@mcp.context_tool(as_user_message=True)
+@mcp.context_tool(context_mode='local')
 def open_ticket() -> str:
-    """Ticket reminder injected as a user message."""
+    """Ticket reminder injected per session as a user message."""
     return 'Ticket #123 is still open.'
 
 
@@ -115,13 +115,8 @@ def route(query: str) -> str:
     return 'routed'
 
 
-def train() -> str:
-    """Training-tagged tool; Brawler treats unsupported tasks as none."""
-    return 'train'
-
-
 def unknown_task(q: str) -> str:
-    """``mcp_server.task`` that is not a Task value defaults to completion."""
+    """``mcp_server.task`` that is not a Task value defaults to ``AgentTask.NONE``."""
     return f'unknown:{q}'
 
 
@@ -154,7 +149,6 @@ def _plain_tool(
 _plain_tool(legacy_search, name='legacy_search')
 _plain_tool(style, name='style', tags={'skill'})
 _plain_tool(route, name='route', tags={'router'})
-_plain_tool(train, name='train', tags={'training'})
 _plain_tool(unknown_task, name='unknown_task', meta={'mcp_server': {'task': 'not-a-task'}})
 _plain_tool(tagged_eval, name='tagged_eval', tags={'evaluation'})
 _plain_tool(broken_eval, name='broken_eval', meta={'mcp_server': {'task': 'evaluation'}})

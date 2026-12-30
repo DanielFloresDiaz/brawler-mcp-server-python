@@ -69,16 +69,27 @@ async def test_context_task_wrap_supports_async_functions() -> None:
 
 
 @pytest.mark.asyncio
-async def test_context_tool_as_user_message_is_stamped() -> None:
-    """``as_user_message=True`` is stored on the context tool meta payload."""
-    mcp = BrawlerMCP('UserMessageServer')
+async def test_context_tool_context_mode_is_stamped() -> None:
+    """``context_mode`` is stored on the context tool meta payload, ``'global'`` by default."""
+    mcp = BrawlerMCP('ContextModeServer')
 
-    @mcp.context_tool(as_user_message=True)
+    @mcp.context_tool(context_mode='local')
     def ticket() -> str:
         return 'open'
 
-    tool = next(t for t in await mcp.list_tools() if t.name == 'ticket')
-    assert tool.get_meta()[META_NAMESPACE]['as_user_message'] is True
+    @mcp.context_tool
+    def policies() -> str:
+        return 'cite'
+
+    tools = {t.name: t for t in await mcp.list_tools()}
+    assert tools['ticket'].get_meta()[META_NAMESPACE]['context_mode'] == 'local'
+    assert tools['policies'].get_meta()[META_NAMESPACE]['context_mode'] == 'global'
+
+
+def test_context_task_rejects_unknown_mode() -> None:
+    """Only ``'global'`` and ``'local'`` are accepted."""
+    with pytest.raises(ValueError, match='context_mode must be one of'):
+        ContextTask(context_mode='session')  # type: ignore[arg-type]
 
 
 @pytest.mark.asyncio

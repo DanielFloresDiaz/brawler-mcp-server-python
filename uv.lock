@@ -11,7 +11,7 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-10-19T15:39:00.094431186Z"
+exclude-newer = "2026-12-23T16:12:48.00832415Z"
 exclude-newer-span = "P1W"
 
 [[package]]
@@ -122,10 +122,11 @@ wheels = [
 
 [[package]]
 name = "brawler-mcp-server-python"
-version = "0.1.0"
+version = "0.2.0"
 source = { editable = "." }
 dependencies = [
     { name = "fastmcp" },
+    { name = "typing-extensions" },
 ]
 
 [package.dev-dependencies]
@@ -143,7 +144,10 @@ lint = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "fastmcp", specifier = ">=4.1.1,<5" }]
+requires-dist = [
+    { name = "fastmcp", specifier = ">=4.1.1,<5" },
+    { name = "typing-extensions", specifier = ">=4.12" },
+]
 
 [package.metadata.requires-dev]
 dev = [

@@ -155,7 +155,10 @@ def tool_task(tool: Any) -> AgentTask:
 
 
 def _task_from_tags(tags: Iterable[str]) -> AgentTask | None:
-    for tag in tags:
-        if tag in AGENT_TASK_VALUES:
-            return AgentTask(tag)
+    matched = [tag for tag in tags if tag in AGENT_TASK_VALUES]
+    if not matched:
+        return None
+    for task in AgentTask:
+        if task.value in matched:
+            return task
     return None

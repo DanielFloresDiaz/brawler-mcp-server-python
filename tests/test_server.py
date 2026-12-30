@@ -49,7 +49,7 @@ async def test_task_decorators_stamp_meta_and_tags() -> None:
         assert payload['task'] == task.value
         assert task.value in set(tool.tags)
 
-    assert tools['policies'].get_meta()[META_NAMESPACE]['as_user_message'] is False
+    assert tools['policies'].get_meta()[META_NAMESPACE]['context_mode'] == 'global'
 
 
 @pytest.mark.asyncio

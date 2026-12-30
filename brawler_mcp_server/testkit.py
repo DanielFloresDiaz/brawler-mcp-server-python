@@ -15,7 +15,7 @@ def example_server() -> BrawlerMCP:
     def policies() -> str:
         return 'Always cite sources.'
 
-    @mcp.context_tool(as_user_message=True)
+    @mcp.context_tool(context_mode='local')
     def ticket() -> str:
         return 'Ticket #123 is still open.'
 
