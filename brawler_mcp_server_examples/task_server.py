@@ -7,9 +7,9 @@ the client can exercise task detection from ``_meta`` and FastMCP tags.
 from __future__ import annotations
 
 import json
-from typing import TypedDict
 
 from fastmcp import FastMCP
+from typing_extensions import TypedDict
 
 from brawler_mcp_server.server import BrawlerMCP
 

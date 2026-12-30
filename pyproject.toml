@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "brawler-mcp-server-python"
-version = "0.1.0"
+version = "0.2.0"
 description = "FastMCP wrapper that tags agent task tools for Brawler and other MCP clients."
 authors = [
     { name = "Daniel Flores Díaz", email = "danielfloresdiaz17@gmail.com"},
@@ -27,6 +27,7 @@ classifiers = [
 requires-python = ">=3.10"
 dependencies = [
     "fastmcp>=4.1.1,<5",
+    "typing-extensions>=4.12",
 ]
 
 [project.urls]

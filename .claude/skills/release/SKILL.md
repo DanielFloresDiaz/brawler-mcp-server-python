@@ -18,7 +18,7 @@ Run commands from this repo root. It uses its **own** venv. Never run it with br
 
 ## 1. Delta
 
-Default range: `main..<release branch>` (this repo works mainly on `main`, so if there is no `develop`, use `<last tag>..main`). If the user says to **omit uncommitted changes**, use only committed history. Read the commits and diffs in `brawler_mcp_server/` (`server.py`, `tasks/`, `utils.py`, `testkit.py`), `brawler_mcp_server_examples/`, and `pyproject.toml`, and group them by user-facing area: decorators, metadata contract, helpers (`tools_for_task`, `tools_by_task`), testkit, examples, packaging.
+Default range: `main..develop`. Work lands on `develop`, and `main` only moves with a release pull request. If the user says to **omit uncommitted changes**, use only committed history. Read the commits and diffs in `brawler_mcp_server/` (`server.py`, `tasks/`, `utils.py`, `testkit.py`), `brawler_mcp_server_examples/`, and `pyproject.toml`, and group them by user-facing area: decorators, metadata contract, helpers (`tools_for_task`, `tools_by_task`), testkit, examples, packaging.
 
 ## 2. Version and changelog
 

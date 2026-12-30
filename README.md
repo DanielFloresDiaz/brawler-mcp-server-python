@@ -194,6 +194,8 @@ Register the server as an MCP resource on an agent the same way as any other MCP
 
 At run time the agent lists tools, keeps completion tools for the model, and calls context / post / eval tools at the matching pipeline stage.
 
+`context_mode='local'` needs Brawler 0.28.0 or later. Earlier versions ignore the field and treat every context tool as global.
+
 ---
 
 ## Development
@@ -214,13 +216,13 @@ make clean       # remove build, cache, and coverage artifacts
 If this repo is checked out as a submodule of brawler, run `uv run` and `make`
 from this directory so commands use this package's own virtualenv.
 
-CI (`.github/workflows/testing.yaml`) runs lint, pyright, and pytest on pull requests to `main`. The release workflow (`.github/workflows/release.yaml`) runs the same tests, builds the package, creates a GitHub release from `changelogs/v<tag>.md`, and publishes to PyPI when a version tag is pushed.
+CI (`.github/workflows/testing.yaml`) runs lint, pyright, and pytest on pull requests to `main`. The release workflow (`.github/workflows/release.yaml`) runs the same tests, builds the package, creates a GitHub release from `changelogs/v<version>.md`, and publishes to PyPI when a version tag is pushed.
 
 ### Releasing
 
 1. Bump `version` in `pyproject.toml`.
-2. Add `changelogs/v<tag>.md` and update `changelogs/latest.md` to match (tag includes the `v` prefix, e.g. `v0.1.0`).
-3. Merge to `main`, then tag and push: `git tag v0.1.0 && git push origin v0.1.0`.
+2. Add `changelogs/v<version>.md` and make `changelogs/latest.md` an exact copy.
+3. Merge `develop` into `main`, then tag the merged commit and push: `git tag v<version> && git push origin v<version>`.
 
 Before the first PyPI publish, register a **trusted publisher** on [pypi.org](https://pypi.org) for project `brawler-mcp-server-python`: owner `DanielFloresDiaz`, repository `brawler-mcp-server-python`, workflow name `release.yaml`, environment blank. No API token secret is required.
 

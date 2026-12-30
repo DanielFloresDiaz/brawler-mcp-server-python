@@ -5,7 +5,9 @@ from __future__ import annotations
 import inspect
 import types
 from collections.abc import Callable
-from typing import Any, TypedDict, Union, get_args, get_origin
+from typing import Any, Union, get_args, get_origin
+
+from typing_extensions import TypedDict
 
 from brawler_mcp_server.utils import AgentTask, TaskHandler, return_annotation, wrap_checked
 

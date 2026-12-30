@@ -43,6 +43,8 @@ make typecheck    # pyright
 make test         # pytest (coverage)
 ```
 
+The package supports Python 3.10+, and CI tests 3.10 and 3.13. Import `TypedDict` from `typing_extensions`: pydantic rejects `typing.TypedDict` below 3.12, which breaks tool registration there.
+
 When decorators, return types, or tasks change, update the README tables and the examples in the same change. Use the `release` skill to publish to PyPI.
 
 ## Related skills
